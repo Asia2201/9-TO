@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПІБ та клас — Підсумкове оцінювання, 9 клас (Python)</title>
+    <link rel="stylesheet" href="styles.css">
+    
+</head>
+<body>
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <div class="brand">
+                <span class="brand-badge">9 КЛАС • PYTHON</span>
+                <span class="brand-title">Підсумкове оцінювання: колекції даних та рядки</span>
+            </div>
+            <div class="status-widgets">
+                <div class="status-pill" title="Учень / учениця">
+                    <span>Учень:</span>
+                    <strong id="header-student-info">Не вказано</strong>
+                </div>
+                <div class="status-pill" title="Набрані бали">
+                    <span>Бали:</span>
+                    <strong id="header-score-info">0 / 36 б. (0 / 12)</strong>
+                </div>
+                <div class="status-pill timer-pill" title="Таймер виконання роботи">
+                    <span>Час:</span>
+                    <span id="header-timer">00:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Навігація по сторінках">
+        <div class="nav-steps">
+            <a href="index.html" class="nav-btn active"><span class="step-num">1</span> ПІБ та клас</a>
+            <a href="quiz.html" class="nav-btn "><span class="step-num">2</span> Тести (20 питань)</a>
+            <a href="practice.html" class="nav-btn "><span class="step-num">3</span> Практичні завдання (6)</a>
+            <a href="report.html" class="nav-btn "><span class="step-num">4</span> Звіт та PDF</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        
+<div class="card">
+    <h1>Сторінка 1. Реєстрація учня та структура підсумкового оцінювання</h1>
+    <p>Вітаємо на сторінці підсумкового оцінювання з інформатики для <strong>9 класу</strong> (мова програмування <strong>Python</strong>). Перед початком роботи вкажіть прізвище, ім’я та клас — запуститься таймер виконання завдання.</p>
+
+    <div class="hero-grid">
+        <div>
+            <div id="registration-status"></div>
+            <form id="student-form">
+                <div class="form-group">
+                    <label for="student-name">Прізвище та ім’я учня / учениці *</label>
+                    <input type="text" id="student-name" placeholder="Наприклад: Коваленко Максим" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="student-class">Клас *</label>
+                    <select id="student-class" required>
+                        <option value="">-- Оберіть клас --</option>
+                        <option value="9-А">9-А</option>
+                        <option value="9-Б">9-Б</option>
+                        <option value="9-В">9-В</option>
+                        <option value="9-Г">9-Г</option>
+                        <option value="9 клас">9 клас (інший)</option>
+                    </select>
+                </div>
+
+                <div style="display: flex; gap: 0.85rem; flex-wrap: wrap; margin-top: 1.35rem;">
+                    <button type="submit" class="btn btn-accent">Розпочати роботу →</button>
+                    <button type="button" class="btn btn-outline" onclick="resetAllProgress()">Скинути дані</button>
+                </div>
+            </form>
+        </div>
+
+        
+<div class="hero-illustration">
+    <svg viewBox="0 0 390 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема роботи зі списками та рядками у мові Python">
+        <rect x="6" y="6" width="378" height="303" rx="14" fill="#ffffff" stroke="#c7cdd4" stroke-width="2"/>
+        <rect x="22" y="20" width="346" height="34" rx="8" fill="#2b3036"/>
+        <text x="195" y="42" text-anchor="middle" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#f8f9fa">Python List &amp; String Pipeline</text>
+
+        <rect x="24" y="72" width="160" height="82" rx="9" fill="#f6f7f9" stroke="#646e78" stroke-width="1.5"/>
+        <text x="104" y="94" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1c2024">1. Колекція (list)</text>
+        <text x="104" y="116" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#3b424a">[12, 5, 28, 19, 8]</text>
+        <text x="104" y="138" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#4b535c">input().split() • len()</text>
+
+        <rect x="206" y="72" width="160" height="82" rx="9" fill="#f6f7f9" stroke="#646e78" stroke-width="1.5"/>
+        <text x="286" y="94" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1c2024">2. Відбір за критерієм</text>
+        <text x="286" y="116" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#3b424a">x &gt; 10 and x % 2 == 0</text>
+        <text x="286" y="138" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#4b535c">Простий та складений</text>
+
+        <rect x="24" y="176" width="160" height="86" rx="9" fill="#eef0f2" stroke="#3b424a" stroke-width="1.5"/>
+        <text x="104" y="198" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1c2024">3. Агрегація та рядки</text>
+        <text x="104" y="219" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#3b424a">sum() • prod • середнє</text>
+        <text x="104" y="241" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#3b424a">split() • join() • strip()</text>
+
+        <rect x="206" y="176" width="160" height="86" rx="9" fill="#eef0f2" stroke="#3b424a" stroke-width="1.5"/>
+        <text x="286" y="198" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1c2024">4. Впорядкування</text>
+        <text x="286" y="219" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#3b424a">sort() / sorted()</text>
+        <text x="286" y="241" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#4b535c">Зростання / спадання</text>
+
+        <text x="195" y="288" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#4b535c">Максимум: 36 балів = 12 шкільних балів</text>
+    </svg>
+    <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.65rem; margin-bottom:0;">Списки, фільтрація, обчислення, рядки та сортування у Python</p>
+</div>
+
+    </div>
+
+    <div class="info-box">
+        <h3>Теми та система оцінювання (36 балів = 12 шкільних балів)</h3>
+        <p style="margin-bottom:0.5rem;">Охоплені теми: поняття колекції даних (списку, масиву), введення та виведення елементів колекції, відбір за простими та складеними критеріями, знаходження сум, добутків, середніх усіх елементів та тих, що задовольняють критеріям, операції з рядками, впорядкування колекції у мові Python.</p>
+        <ul style="margin-left: 1.3rem; margin-top: 0.4rem;">
+            <li><strong>Сторінка 2 — Тести (20 питань = 18 балів):</strong> 14 питань з вибором однієї відповіді (по 1 балу = 14 балів), 2 завдання на співвідношення (по 1 балу = 2 бали) та 4 завдання з відкритою відповіддю (по 0.5 бала = 2 бали).</li>
+            <li><strong>Сторінка 3 — Практичні завдання (6 завдань = 18 балів):</strong> 6 практичних задач з аналізу та виконання коду Python по <strong>3 бали</strong> за кожну.</li>
+            <li><strong>Сторінка 4 — Звіт у PDF:</strong> підсумкова таблиця балів, час виконання, переведення у 12-бальну шкільну шкалу (<strong>36 балів = 12 шкільних</strong>) та завантаження звіту у форматі <strong>PDF</strong>.</li>
+        </ul>
+    </div>
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+        Інформатика • 9 клас • Підсумкове оцінювання (Колекції даних, рядки, Python) • Максимум 36 балів = 12 шкільних
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initHeaderAndTimer(1);
+            initPage1();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практичні завдання (6) — Підсумкове оцінювання, 9 клас (Python)</title>
+    <link rel="stylesheet" href="styles.css">
+    
+</head>
+<body>
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <div class="brand">
+                <span class="brand-badge">9 КЛАС • PYTHON</span>
+                <span class="brand-title">Підсумкове оцінювання: колекції даних та рядки</span>
+            </div>
+            <div class="status-widgets">
+                <div class="status-pill" title="Учень / учениця">
+                    <span>Учень:</span>
+                    <strong id="header-student-info">Не вказано</strong>
+                </div>
+                <div class="status-pill" title="Набрані бали">
+                    <span>Бали:</span>
+                    <strong id="header-score-info">0 / 36 б. (0 / 12)</strong>
+                </div>
+                <div class="status-pill timer-pill" title="Таймер виконання роботи">
+                    <span>Час:</span>
+                    <span id="header-timer">00:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Навігація по сторінках">
+        <div class="nav-steps">
+            <a href="index.html" class="nav-btn "><span class="step-num">1</span> ПІБ та клас</a>
+            <a href="quiz.html" class="nav-btn "><span class="step-num">2</span> Тести (20 питань)</a>
+            <a href="practice.html" class="nav-btn active"><span class="step-num">3</span> Практичні завдання (6)</a>
+            <a href="report.html" class="nav-btn "><span class="step-num">4</span> Звіт та PDF</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        
+<div class="card">
+    <h1>Сторінка 3. Практичні завдання (6 завдань по 3 бали = 18 балів)</h1>
+    <p>Проаналізуйте фрагменти коду на мові <strong>Python</strong> та введіть точну відповідь у поле перевірки. Кожне правильно виконане завдання оцінюється у <strong>3 бали</strong>.</p>
+
+    <div class="task-card">
+        <div class="task-header">
+            <span class="task-badge">Практичне завдання 1 • Простий критерій та сума</span>
+            <span class="task-points">3 бали</span>
+        </div>
+        <p>Обчисліть значення змінної <code>total_even</code> після виконання програми:</p>
+        <div class="py-code">nums = [3, 4, 7, 8, 11, 12]
+even_items = [x for x in nums if x % 2 == 0]
+total_even = sum(even_items)
+print(total_even)</div>
+        <div class="task-input-row">
+            <input type="text" id="input-p1" placeholder="Введіть число...">
+            <button type="button" id="btn-p1" class="btn btn-primary">Перевірити</button>
+            <button type="button" id="hint-btn-p1" class="btn btn-outline btn-sm">Підказка</button>
+        </div>
+        <div id="hint-p1" class="hint-text">Умова <code>x % 2 == 0</code> відбирає парні числа, а <code>sum()</code> додає їх.</div>
+        <div id="fb-p1" class="feedback-msg"></div>
+    </div>
+
+    <div class="task-card">
+        <div class="task-header">
+            <span class="task-badge">Практичне завдання 2 • Відбір за складеним критерієм</span>
+            <span class="task-points">3 бали</span>
+        </div>
+        <p>Яке значення виведе програма на екран для відібраного за складеним критерієм елемента?</p>
+        <div class="py-code">data = [5, 14, 22, 9, 18, 30]
+selected = [x for x in data if x &gt;= 10 and x &lt; 20 and x % 2 == 0]
+print(selected[0])</div>
+        <div class="task-input-row">
+            <input type="text" id="input-p2" placeholder="Введіть число...">
+            <button type="button" id="btn-p2" class="btn btn-primary">Перевірити</button>
+            <button type="button" id="hint-btn-p2" class="btn btn-outline btn-sm">Підказка</button>
+        </div>
+        <div id="hint-p2" class="hint-text">Перевірте кожне число на одночасну істинність усіх трьох умов у <code>if</code>.</div>
+        <div id="fb-p2" class="feedback-msg"></div>
+    </div>
+
+    <div class="task-card">
+        <div class="task-header">
+            <span class="task-badge">Практичне завдання 3 • Добуток елементів колекції</span>
+            <span class="task-points">3 бали</span>
+        </div>
+        <p>Обчисліть значення змінної <code>prod</code>, яка накопичує добуток перших трьох елементів списку:</p>
+        <div class="py-code">arr = [2, 3, 4, 5]
+prod = 1
+for i in range(3):
+    prod *= arr[i]
+print(prod)</div>
+        <div class="task-input-row">
+            <input type="text" id="input-p3" placeholder="Введіть число...">
+            <button type="button" id="btn-p3" class="btn btn-primary">Перевірити</button>
+            <button type="button" id="hint-btn-p3" class="btn btn-outline btn-sm">Підказка</button>
+        </div>
+        <div id="hint-p3" class="hint-text">Цикл виконується для індексів <code>0, 1, 2</code>, множачи <code>1 · 2 · 3 · 4</code>.</div>
+        <div id="fb-p3" class="feedback-msg"></div>
+    </div>
+
+    <div class="task-card">
+        <div class="task-header">
+            <span class="task-badge">Практичне завдання 4 • Середнє арифметичне</span>
+            <span class="task-points">3 бали</span>
+        </div>
+        <p>Яке середнє арифметичне <code>avg_val</code> обчислить програма для списку оцінок?</p>
+        <div class="py-code">grades = [6, 8, 10]
+avg_val = sum(grades) / len(grades)
+print(avg_val)</div>
+        <div class="task-input-row">
+            <input type="text" id="input-p4" placeholder="Введіть число...">
+            <button type="button" id="btn-p4" class="btn btn-primary">Перевірити</button>
+            <button type="button" id="hint-btn-p4" class="btn btn-outline btn-sm">Підказка</button>
+        </div>
+        <div id="hint-p4" class="hint-text">Поділіть суму елементів списку на їх кількість.</div>
+        <div id="fb-p4" class="feedback-msg"></div>
+    </div>
+
+    <div class="task-card">
+        <div class="task-header">
+            <span class="task-badge">Практичне завдання 5 • Операції з рядками</span>
+            <span class="task-points">3 бали</span>
+        </div>
+        <p>Який рядок сформує програма? Введіть його точно (у нижньому регістрі, через кому та один пробіл: <code>слово1, слово2, слово3</code>):</p>
+        <div class="py-code">raw_line = "  python , a , informatics , to , list  "
+words = [w.strip().lower() for w in raw_line.split(",")]
+filtered = [w for w in words if len(w) &gt; 3]
+result = ", ".join(filtered)
+print(result)</div>
+        <div class="task-input-row">
+            <input type="text" id="input-p5" placeholder="Наприклад: aaa, bbb, ccc">
+            <button type="button" id="btn-p5" class="btn btn-primary">Перевірити</button>
+            <button type="button" id="hint-btn-p5" class="btn btn-outline btn-sm">Підказка</button>
+        </div>
+        <div id="hint-p5" class="hint-text">Спочатку <code>split(",")</code> ділить рядок на частини, <code>strip()</code> прибирає пробіли, а <code>len(w) &gt; 3</code> залишає слова з 4 і більше літер.</div>
+        <div id="fb-p5" class="feedback-msg"></div>
+    </div>
+
+    <div class="task-card">
+        <div class="task-header">
+            <span class="task-badge">Практичне завдання 6 • Впорядкування колекції</span>
+            <span class="task-points">3 бали</span>
+        </div>
+        <p>У якому порядку будуть виведені елементи відсортованого списку? Введіть числа через кому з пробілом (наприклад: <code>10, 8, 5, 1</code>):</p>
+        <div class="py-code">scores = [78, 92, 64, 85]
+scores.sort(reverse=True)
+print(", ".join(map(str, scores)))</div>
+        <div class="task-input-row">
+            <input type="text" id="input-p6" placeholder="Введіть числа через кому з пробілом...">
+            <button type="button" id="btn-p6" class="btn btn-primary">Перевірити</button>
+            <button type="button" id="hint-btn-p6" class="btn btn-outline btn-sm">Підказка</button>
+        </div>
+        <div id="hint-p6" class="hint-text">Параметр <code>reverse=True</code> впорядковує колекцію за спаданням.</div>
+        <div id="fb-p6" class="feedback-msg"></div>
+    </div>
+
+    <div class="page-footer-nav">
+        <a href="quiz.html" class="btn btn-outline">← Назад: Тести (20 питань)</a>
+        <a href="report.html" class="btn btn-accent">Далі: Звіт та PDF →</a>
+    </div>
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+        Інформатика • 9 клас • Підсумкове оцінювання (Колекції даних, рядки, Python) • Максимум 36 балів = 12 шкільних
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initHeaderAndTimer(3);
+            initPracticeTasks();
+        });
+    </script>
+</body>
+</html>
